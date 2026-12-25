@@ -66,29 +66,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 3. Mobile Navigation */
+  /* 3. Mobile Navigation (sinkron dengan layout.js & body.mobile-nav-open) */
   const menuToggle = document.getElementById('menuToggle');
   const mobileNav = document.getElementById('mobileNav');
   if (menuToggle && mobileNav) {
-    const closeNav = () => {
-      mobileNav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-      document.body.style.overflow = '';
-    };
-
-    menuToggle.addEventListener('click', () => {
-      const open = mobileNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.innerHTML = open
+    const syncNavUI = (isOpen) => {
+      mobileNav.classList.toggle('open', isOpen);
+      document.body.classList.toggle('mobile-nav-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      menuToggle.innerHTML = isOpen
         ? '<i class="fa-solid fa-xmark"></i>'
         : '<i class="fa-solid fa-bars"></i>';
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    };
+
+    const closeNav = () => syncNavUI(false);
+
+    // Hindari listener ganda bila layout.js sudah mendaftarkan toggle
+    if (!menuToggle.dataset.navBound) {
+      menuToggle.dataset.navBound = '1';
+      menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = !mobileNav.classList.contains('open');
+        syncNavUI(nextOpen);
+      });
+    }
 
     mobileNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeNav);
     });
+
+    // Pastikan state UI selalu ikut bila ditutup dari #mobileNavClose / backdrop / Escape
+    const navObserver = new MutationObserver(() => {
+      const isOpen = mobileNav.classList.contains('open');
+      if (document.body.classList.contains('mobile-nav-open') !== isOpen) {
+        syncNavUI(isOpen);
+      } else {
+        const icon = menuToggle.querySelector('i');
+        const expectedClass = isOpen ? 'fa-xmark' : 'fa-bars';
+        if (icon && !icon.classList.contains(expectedClass)) {
+          menuToggle.innerHTML = `<i class="fa-solid ${expectedClass}"></i>`;
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        }
+      }
+    });
+    navObserver.observe(mobileNav, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* 4. Scroll Reveal Animations (reveal once cleanly) */

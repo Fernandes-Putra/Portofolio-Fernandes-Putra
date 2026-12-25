@@ -106,7 +106,7 @@
     document.body.appendChild(waLink);
   }
 
-  // 4. Sinkronisasi backdrop & tutup drawer mobile
+  // 4. Sinkronisasi backdrop, ikon toggle, & buka/tutup drawer mobile
   const mobileNav = document.getElementById('mobileNav');
   const menuToggle = document.getElementById('menuToggle');
   const closeBtn = document.getElementById('mobileNavClose');
@@ -114,24 +114,53 @@
   function syncBodyBackdrop() {
     const isOpen = !!(mobileNav && mobileNav.classList.contains('open'));
     document.body.classList.toggle('mobile-nav-open', isOpen);
-    if (menuToggle) menuToggle.setAttribute('aria-expanded', String(isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+
+    if (menuToggle) {
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      const icon = menuToggle.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-bars', !isOpen);
+        icon.classList.toggle('fa-xmark', isOpen);
+      } else {
+        menuToggle.innerHTML = isOpen
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+      }
+    }
+  }
+
+  function closeMobileNav() {
+    if (!mobileNav) return;
+    mobileNav.classList.remove('open');
+    syncBodyBackdrop();
   }
 
   if (mobileNav && menuToggle) {
     const observer = new MutationObserver(syncBodyBackdrop);
     observer.observe(mobileNav, { attributes: true, attributeFilter: ['class'] });
 
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        mobileNav.classList.remove('open');
+    if (!menuToggle.dataset.navBound) {
+      menuToggle.dataset.navBound = '1';
+      menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !mobileNav.classList.contains('open');
+        mobileNav.classList.toggle('open', willOpen);
         syncBodyBackdrop();
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeMobileNav();
       });
     }
 
     mobileNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        mobileNav.classList.remove('open');
-        syncBodyBackdrop();
+        closeMobileNav();
       });
     });
 
@@ -142,15 +171,13 @@
       const clickedClose = closeBtn ? closeBtn.contains(e.target) : false;
 
       if (!clickedInsideNav && !clickedToggle && !clickedClose) {
-        mobileNav.classList.remove('open');
-        syncBodyBackdrop();
+        closeMobileNav();
       }
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
-        mobileNav.classList.remove('open');
-        syncBodyBackdrop();
+        closeMobileNav();
       }
     });
 
