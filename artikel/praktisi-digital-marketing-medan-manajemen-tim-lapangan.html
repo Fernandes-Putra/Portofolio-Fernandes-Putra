@@ -1,116 +1,341 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Praktisi Digital Marketing Medan: Seni Memimpin Eksekusi Lapangan & Tim Kreatif</title>
-  <meta name="description" content="Bagaimana praktisi digital marketing Medan mengelola eksekusi lapangan? Simak peran koordinasi tim, directing acara, dan sinkronisasi kampanye di sini.">
-  <link rel="canonical" href="https://fernandesputra.my.id/artikel/praktisi-digital-marketing-medan-manajemen-tim-lapangan.html">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praktisi Digital Marketing Medan: Seni Memimpin Eksekusi Lapangan &amp; Tim Kreatif</title>
+  <meta name="description" content="Bagaimana praktisi digital marketing Medan mengelola eksekusi lapangan? Simak peran koordinasi tim, directing acara, dan sinkronisasi kampanye di sini." />
+  <link rel="canonical" href="https://fernandesputra.my.id/artikel/praktisi-digital-marketing-medan-manajemen-tim-lapangan.html" />
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="../favicon.jpg" />
+  <link rel="apple-touch-icon" href="../favicon.jpg" />
 
-  <!-- FAVICON -->
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-
-  <!-- Tailwind CSS & FontAwesome -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              dark: '#060913',
-              card: 'rgba(15, 23, 42, 0.65)',
-              accent: '#3b82f6'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/styles.css" />
 
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #060913;
-    }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.65);
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(248, 249, 251, 0.88);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(51, 65, 85, 0.4);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(17, 19, 24, 0.06);
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; display: block; }
+    .nav-links a.active { color: var(--accent, #3d4fe0); font-weight: 600; }
+
+    .article-page {
+      padding-top: 124px;
+      padding-bottom: 72px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 20px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--accent, #3d4fe0); }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .article-shell {
+      background: #ffffff;
+      border: 1px solid rgba(17, 19, 24, 0.07);
+      border-radius: 24px;
+      padding: 40px 44px;
+      box-shadow: 0 14px 36px rgba(17, 19, 24, 0.04);
+    }
+    .article-header {
+      border-bottom: 1px solid rgba(17, 19, 24, 0.08);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .article-tags {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+    .article-title {
+      margin: 0;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      color: #111318;
+    }
+
+    .article-figure {
+      margin: 0 0 28px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(17, 19, 24, 0.08);
+      background: #f1f5f9;
+    }
+    .article-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .article-figure figcaption {
+      padding: 12px 16px;
+      font-size: 12.5px;
+      color: #64748b;
+      text-align: center;
+      background: #f8fafc;
+      border-top: 1px solid rgba(17, 19, 24, 0.06);
+      font-style: italic;
+    }
+
+    .prose-custom {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #334155;
+    }
+    .prose-custom h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111318;
+      margin: 2rem 0 0.85rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(17, 19, 24, 0.07);
+      letter-spacing: -0.02em;
+    }
+    .prose-custom p { margin: 0 0 1.25rem; }
+    .prose-custom ul {
+      margin: 0 0 1.25rem;
+      padding-left: 1.4rem;
+    }
+    .prose-custom li { margin-bottom: 0.7rem; }
+    .prose-custom strong { color: #111318; }
+
+    .article-share {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(17, 19, 24, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .share-label { font-size: 13px; color: #64748b; font-weight: 500; }
+    .share-btns { display: flex; align-items: center; gap: 8px; }
+    .share-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid rgba(17, 19, 24, 0.1);
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .share-btn:hover { background: #eef2ff; color: var(--accent, #3d4fe0); border-color: rgba(61, 79, 224, 0.3); }
+
+    .article-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 96px;
+    }
+    .sidebar-card {
+      background: #ffffff;
+      border: 1px solid rgba(17, 19, 24, 0.07);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(17, 19, 24, 0.035);
+    }
+    .author-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .author-avatar-sq {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(17, 19, 24, 0.1);
+    }
+    .author-name { margin: 0; font-size: 14.5px; font-weight: 800; color: #111318; line-height: 1.3; }
+    .author-role { margin: 3px 0 0; font-size: 12px; color: var(--accent, #3d4fe0); font-weight: 600; }
+    .author-bio { margin: 0 0 18px; font-size: 13px; line-height: 1.65; color: #475569; }
+
+    .sidebar-heading {
+      margin: 0 0 18px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 16px; }
+    .related-item {
+      padding-top: 14px;
+      border-top: 1px solid rgba(17, 19, 24, 0.07);
+    }
+    .related-item:first-child { padding-top: 0; border-top: 0; }
+    .related-cat {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent, #3d4fe0);
+      margin-bottom: 4px;
+    }
+    .related-link {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #111318;
+      transition: color 0.2s ease;
+    }
+    .related-link:hover { color: var(--accent, #3d4fe0); }
+
+    @media (max-width: 980px) {
+      .article-grid { grid-template-columns: 1fr; }
+      .article-sidebar { position: static; }
+    }
+    @media (max-width: 720px) {
+      .article-shell { padding: 26px 20px; border-radius: 18px; }
     }
   </style>
 </head>
-<body class="text-slate-300 antialiased min-h-screen flex flex-col justify-between">
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
 
-  <!-- Header Navigasi -->
-  <header class="border-b border-slate-800/80 bg-[#060913]/90 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white text-lg shadow-lg shadow-blue-500/20">F</div>
-        <div>
-          <span class="font-bold text-white text-base block leading-tight">Fernandes Putra</span>
-          <span class="text-xs text-slate-400 uppercase tracking-wider block font-medium">Praktisi Digital Marketing</span>
-        </div>
+  <div class="bg-canvas" aria-hidden="true">
+    <svg class="bg-waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g id="waveBack" class="wave-layer">
+        <g class="wave-flow-1">
+          <path d="M-160 620 C 240 430, 540 770, 920 580 C 1220 430, 1380 540, 1620 460" stroke="rgba(17,19,24,0.11)" stroke-width="1.5"/>
+          <path d="M-160 662 C 240 472, 540 812, 920 622 C 1220 472, 1380 582, 1620 502" stroke="rgba(17,19,24,0.075)" stroke-width="1.2"/>
+        </g>
+      </g>
+      <g id="waveFront" class="wave-layer">
+        <g class="wave-flow-2">
+          <path d="M-160 210 C 260 360, 590 92, 980 262 C 1260 392, 1400 212, 1620 282" stroke="rgba(61,79,224,0.15)" stroke-width="1.5"/>
+        </g>
+      </g>
+    </svg>
+    <div class="paper-grain"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <img src="../favicon.jpg" alt="Logo Fernandes Putra" class="brand-logo" />
+        <span>Fernandes Putra</span>
       </a>
-      <a href="/artikel/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-xs font-semibold text-slate-200 border border-slate-700/60 transition">
-        <i class="fa-solid fa-arrow-left text-[11px]"></i> Kembali ke Artikel
-      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../tentang.html">Tentang</a>
+        <a href="../karya.html">Karya</a>
+        <a href="../performa.html">Performa</a>
+        <a href="../karier.html">Karier</a>
+        <a href="../galeri.html">Galeri</a>
+        <a href="../layanan.html">Layanan</a>
+        <a href="../artikel.html" class="active">Artikel</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="../kontak.html" class="btn btn-primary btn-sm">Kontak</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Kontainer Utama (Grid 2 Kolom) -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      
-      <!-- Kolom Kiri: Artikel Utama (8 Kolom) -->
-      <main class="lg:col-span-8">
-        <div class="glass-card rounded-2xl p-6 sm:p-10 border border-slate-800/80">
-          
-          <!-- Metadata Kategori & Waktu -->
-          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400 mb-6">
-            <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 font-semibold border border-blue-500/20">
-              Digital Marketing
-            </span>
-            <span class="flex items-center gap-1.5"><i class="fa-regular fa-clock"></i> 5 Menit Baca</span>
-            <span>&bull;</span>
-            <span>7 November 2026</span>
-          </div>
+  <nav id="mobileNav" class="mobile-nav" aria-label="Navigasi seluler">
+    <a href="../index.html">Beranda</a>
+    <a href="../tentang.html">Tentang</a>
+    <a href="../karya.html">Karya &amp; Brand</a>
+    <a href="../performa.html">Performa Iklan</a>
+    <a href="../karier.html">Perjalanan Karier</a>
+    <a href="../galeri.html">Dokumentasi</a>
+    <a href="../layanan.html">Layanan &amp; Skill</a>
+    <a href="../artikel.html">Artikel</a>
+    <a href="../kontak.html" class="btn btn-primary">Hubungi Fernandes</a>
+  </nav>
 
-          <!-- Judul Artikel -->
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight mb-8">
-            Bukan Sekadar Angka di Dasbor: Mengapa Praktisi Digital Marketing Medan Harus Menguasai Eksekusi Lapangan
-          </h1>
+  <main class="article-page">
+    <div class="container">
+      <a href="../artikel.html" class="back-link">
+        <i class="fa-solid fa-arrow-left" style="font-size:12px;"></i>
+        <span>Kembali ke Daftar Artikel</span>
+      </a>
 
-          <!-- Gambar Utama / Dokumentasi -->
-          <figure class="mb-8">
-            <img src="../directing-lapangan-fernandes-putra.png" alt="Praktisi Digital Marketing Medan memimpin directing dan koordinasi alur teknis tim Bungsuland Property di lapangan" class="w-full rounded-2xl border border-slate-800/80 shadow-2xl object-cover">
-            <figcaption class="text-xs text-slate-400 mt-3 text-center italic">
+      <div class="article-grid">
+        <article class="article-shell reveal">
+          <header class="article-header">
+            <div class="article-tags">
+              <span class="chip chip-accent">Digital Marketing</span>
+              <span><i class="fa-regular fa-clock" style="margin-right:4px;"></i> 5 Menit Baca</span>
+              <span>•</span>
+              <span>7 November 2026</span>
+            </div>
+
+            <h1 class="article-title">
+              Bukan Sekadar Angka di Dasbor: Mengapa Praktisi Digital Marketing Medan Harus Menguasai Eksekusi Lapangan
+            </h1>
+          </header>
+
+          <figure class="article-figure">
+            <img src="../assets/directing-lapangan-fernandes-putra.png" alt="Praktisi Digital Marketing Medan memimpin directing dan koordinasi alur teknis tim Bungsuland Property di lapangan" onerror="this.src='../assets/docs/event-stage.jpg'" />
+            <figcaption>
               Momen directing dan koordinasi alur teknis produksi lapangan pada agenda resmi Bungsuland Property.
             </figcaption>
           </figure>
 
-          <!-- Isi Konten Artikel -->
-          <div class="space-y-6 text-slate-300 leading-relaxed text-base sm:text-[17px]">
+          <div class="prose-custom">
             <p>
               Ada anggapan umum bahwa pekerjaan pemasaran digital sepenuhnya berputar di balik layar komputer. Aktivitas harian kerap diasosiasikan sebatas membaca grafik <em>Cost Per Click</em> (CPC), mengatur segmentasi audiens di Meta Ads Manager, mengoptimasi kata kunci SEO, atau mengutak-atik kode pelacak analitik.
             </p>
 
             <p>
-              Bagi seorang <strong class="text-white">praktisi digital marketing Medan</strong>, analisis data di depan layar memang fondasi utama. Namun, data hanyalah hipotesis sampai strategi tersebut diuji langsung di lapangan.
+              Bagi seorang <strong>praktisi digital marketing Medan</strong>, analisis data di depan layar memang fondasi utama. Namun, data hanyalah hipotesis sampai strategi tersebut diuji langsung di lapangan.
             </p>
 
             <p>
               Ketika kampanye pemasaran beralih dari fase daring menuju agenda tatap muka seperti peluncuran proyek properti, seremoni akad perbankan, maupun konferensi kemitraan resmi peran tim pemasaran bertransformasi menjadi pengarah eksekusi (<em>show directing</em>) yang menuntut ketenangan, kecepatan berpikir, dan kepemimpinan taktis.
             </p>
 
-            <h2 class="text-xl sm:text-2xl font-bold text-white pt-6 border-t border-slate-800/80">
-              Menjembatani Visi Strategis Menjadi Realitas Lapangan
-            </h2>
+            <h2>Menjembatani Visi Strategis Menjadi Realitas Lapangan</h2>
 
             <p>
               Merancang pesan promosi di media sosial memerlukan pendekatan visual dan narasi yang matang. Namun, memastikan materi tersebut hidup secara konsisten di panggung nyata membutuhkan koordinasi teknis yang matang.
@@ -120,18 +345,16 @@
               Saat memimpin jalannya sebuah agenda besar di lapangan, fokus utama tertuju pada keselarasan eksekusi:
             </p>
 
-            <ul class="list-disc pl-6 space-y-3">
+            <ul>
               <li>
-                <strong class="text-white">Pengarahan Tim Produksi & Konten:</strong> Tim videografer dan fotografer harus mengetahui titik-titik krusial yang perlu diabadikan. Tanpa arahan yang jelas mengenai tujuan akhir kampanye, dokumentasi yang dihasilkan sering kali kehilangan konteks nilai jual (<em>key selling points</em>) yang dibutuhkan untuk materi promosi lanjutan.
+                <strong>Pengarahan Tim Produksi &amp; Konten:</strong> Tim videografer dan fotografer harus mengetahui titik-titik krusial yang perlu diabadikan. Tanpa arahan yang jelas mengenai tujuan akhir kampanye, dokumentasi yang dihasilkan sering kali kehilangan konteks nilai jual (<em>key selling points</em>) yang dibutuhkan untuk materi promosi lanjutan.
               </li>
               <li>
-                <strong class="text-white">Manajemen Waktu dan Dinamika Panggung:</strong> Protokol acara sering kali berubah karena kendala teknis atau penyesuaian jadwal tamu kehormatan. Pengarah lapangan dituntut membuat keputusan cepat dalam hitungan detik agar audiens tetap merasakan transisi yang rapi.
+                <strong>Manajemen Waktu dan Dinamika Panggung:</strong> Protokol acara sering kali berubah karena kendala teknis atau penyesuaian jadwal tamu kehormatan. Pengarah lapangan dituntut membuat keputusan cepat dalam hitungan detik agar audiens tetap merasakan transisi yang rapi.
               </li>
             </ul>
 
-            <h2 class="text-xl sm:text-2xl font-bold text-white pt-6 border-t border-slate-800/80">
-              Integrasi Online-to-Offline (O2O) yang Terukur
-            </h2>
+            <h2>Integrasi Online-to-Offline (O2O) yang Terukur</h2>
 
             <p>
               Keberhasilan sebuah acara luring tidak berhenti saat tamu undangan meninggalkan ruangan. Bagi seorang praktisi pemasaran digital, acara lapangan adalah pabrik konten (<em>content hub</em>).
@@ -145,9 +368,7 @@
               Ketika strategi digital dan eksekusi lapangan berjalan beriringan, kredibilitas sebuah merek akan terbangun jauh lebih kokoh dibandingkan promosi yang hanya mengandalkan materi grafis digital statis.
             </p>
 
-            <h2 class="text-xl sm:text-2xl font-bold text-white pt-6 border-t border-slate-800/80">
-              Kolaborasi dan Penguatan Kapasitas Tim
-            </h2>
+            <h2>Kolaborasi dan Penguatan Kapasitas Tim</h2>
 
             <p>
               Memimpin di lapangan pada dasarnya adalah tentang kepercayaan. Seorang pengarah teknis tidak bekerja sendirian, melainkan bertindak sebagai konduktor yang memastikan setiap anggota tim memahami perannya dengan presisi.
@@ -158,78 +379,83 @@
             </p>
           </div>
 
-          <!-- Bagikan Artikel (WhatsApp & LinkedIn) -->
-          <div class="mt-10 pt-6 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-400">Bagikan artikel ini:</span>
-            <div class="flex items-center gap-2">
-              <a href="https://api.whatsapp.com/send?text=Bukan%20Sekadar%20Angka%20di%20Dasbor:%20Mengapa%20Praktisi%20Digital%20Marketing%20Medan%20Harus%20Menguasai%20Eksekusi%20Lapangan%20https://fernandesputra.my.id/artikel/praktisi-digital-marketing-medan-manajemen-tim-lapangan.html" target="_blank" class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-400 border border-slate-700/60 flex items-center justify-center transition">
+          <div class="article-share">
+            <span class="share-label">Bagikan artikel ini:</span>
+            <div class="share-btns">
+              <a href="https://api.whatsapp.com/send?text=Bukan%20Sekadar%20Angka%20di%20Dasbor:%20Mengapa%20Praktisi%20Digital%20Marketing%20Medan%20Harus%20Menguasai%20Eksekusi%20Lapangan%20https://fernandesputra.my.id/artikel/praktisi-digital-marketing-medan-manajemen-tim-lapangan.html" target="_blank" rel="noreferrer" class="share-btn" aria-label="Bagikan ke WhatsApp">
                 <i class="fa-brands fa-whatsapp"></i>
               </a>
-              <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://fernandesputra.my.id/artikel/praktisi-digital-marketing-medan-manajemen-tim-lapangan.html" target="_blank" class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-blue-600/20 text-slate-300 hover:text-blue-400 border border-slate-700/60 flex items-center justify-center transition">
+              <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://fernandesputra.my.id/artikel/praktisi-digital-marketing-medan-manajemen-tim-lapangan.html" target="_blank" rel="noreferrer" class="share-btn" aria-label="Bagikan ke LinkedIn">
                 <i class="fa-brands fa-linkedin-in"></i>
               </a>
             </div>
           </div>
+        </article>
 
-        </div>
-      </main>
+        <aside class="article-sidebar">
+          <div class="sidebar-card reveal">
+            <div class="author-head">
+              <img src="../assets/hero-portrait.jpg" alt="Fernandes Putra Pasaribu, S.Kom." class="author-avatar-sq" />
+              <div>
+                <h3 class="author-name">Fernandes Putra Pasaribu, S.Kom.</h3>
+                <span class="author-role">Praktisi Digital Marketing</span>
+              </div>
+            </div>
+            <p class="author-bio">
+              Praktisi digital marketing berbasis di Medan dengan spesialisasi paid acquisition (Meta/Google Ads), strategi SEO &amp; AEO, serta automasi alur kerja pemasaran.
+            </p>
+            <a href="../index.html" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">
+              <i class="fa-solid fa-briefcase"></i> Lihat Portofolio
+            </a>
+          </div>
 
-      <!-- Kolom Kanan: Sidebar Profil & Artikel Lainnya (4 Kolom) -->
-      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
-        
-        <!-- Kartu Profil Penulis -->
-        <div class="glass-card rounded-2xl p-6 border border-slate-800/80">
-          <div class="flex items-center gap-4 mb-4">
-            <img src="../profil.png" alt="Fernandes Putra Pasaribu, S.Kom." class="w-14 h-14 rounded-xl object-cover border border-slate-700">
-            <div>
-              <h3 class="text-base font-bold text-white leading-tight">Fernandes Putra Pasaribu, S.Kom.</h3>
-              <span class="text-xs text-blue-400 font-medium">Praktisi Digital Marketing</span>
+          <div class="sidebar-card reveal">
+            <h3 class="sidebar-heading">
+              <i class="fa-regular fa-newspaper" style="color:var(--accent,#3d4fe0);"></i> Artikel Lainnya
+            </h3>
+            <div class="related-list">
+              <div class="related-item">
+                <span class="related-cat">Prestasi &amp; Industri</span>
+                <a href="sierra-award.html" class="related-link">
+                  Bungsuland Property Raih Penghargaan Lewat Proyek Perumahan Bungsu Sierra
+                </a>
+              </div>
+              <div class="related-item">
+                <span class="related-cat">Meta &amp; TikTok Ads</span>
+                <a href="iklan-properti.html" class="related-link">
+                  Optimasi Funnel Iklan Berbayar untuk Industri Properti di Pasar Medan
+                </a>
+              </div>
+              <div class="related-item">
+                <span class="related-cat">Automasi &amp; AI</span>
+                <a href="automasi-ai.html" class="related-link">
+                  Memanfaatkan AI &amp; Workflow Otomatis untuk Efisiensi Skala Konten Digital
+                </a>
+              </div>
             </div>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed mb-6">
-            Praktisi digital marketing berbasis di Medan dengan spesialisasi paid acquisition (Meta/Google Ads), strategi SEO & AEO, serta automasi alur kerja pemasaran.
-          </p>
-          <a href="/" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-lg shadow-blue-500/20 transition">
-            <i class="fa-solid fa-briefcase"></i> Lihat Portofolio
-          </a>
-        </div>
-
-        <!-- Widget Artikel Lainnya -->
-        <div class="glass-card rounded-2xl p-6 border border-slate-800/80">
-          <h3 class="text-xs font-bold text-slate-300 tracking-wider uppercase mb-5 flex items-center gap-2">
-            <i class="fa-regular fa-newspaper text-blue-400"></i> ARTIKEL LAINNYA
-          </h3>
-          <div class="space-y-5 text-left">
-            <div>
-              <span class="text-[10px] text-amber-400 font-semibold uppercase block mb-1">Prestasi & Industri</span>
-              <a href="/artikel/sierra-award.html" class="text-xs font-bold text-slate-200 hover:text-blue-400 transition leading-snug block">
-                Bungsuland Property Raih Penghargaan Lewat Proyek Perumahan Bungsu Sierra
-              </a>
-            </div>
-            <div class="border-t border-slate-800/80 pt-4">
-              <span class="text-[10px] text-blue-400 font-semibold uppercase block mb-1">Meta & TikTok Ads</span>
-              <a href="/artikel/iklan-properti.html" class="text-xs font-bold text-slate-200 hover:text-blue-400 transition leading-snug block">
-                Optimasi Funnel Iklan Berbayar untuk Industri Properti di Pasar Medan
-              </a>
-            </div>
-            <div class="border-t border-slate-800/80 pt-4">
-              <span class="text-[10px] text-purple-400 font-semibold uppercase block mb-1">Automasi & AI</span>
-              <a href="/artikel/automasi-ai.html" class="text-xs font-bold text-slate-200 hover:text-blue-400 transition leading-snug block">
-                Memanfaatkan AI & Workflow Otomatis untuk Efisiensi Skala Konten Digital
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </aside>
-
+        </aside>
+      </div>
     </div>
-  </div>
+  </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500 mt-12">
-    &copy; 2026 Fernandes Putra Pasaribu, S.Kom. All rights reserved.
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="https://instagram.com/fernandespsrb" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="https://tiktok.com/@fernandespsrb" target="_blank" rel="noreferrer">TikTok</a>
+        <a href="https://www.linkedin.com/in/fernandes-putra-040b55260/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="../artikel.html">Artikel</a>
+        <a href="../projects/portal-bungsuland.html">Case Study</a>
+      </div>
+      <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+        <span>© 2026 Fernandes Putra Pasaribu</span>
+        <a href="../index.html" style="color:var(--ink);">Beranda ↑</a>
+      </div>
+    </div>
   </footer>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/app.js"></script>
 </body>
 </html>

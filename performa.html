@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Performa Iklan — Fernandes Putra | Praktisi Digital Marketing Medan</title>
+  <meta name="description" content="Snapshot performa kampanye Google Ads, Meta Ads, dan TikTok Ads yang dikelola Fernandes Putra, Praktisi Digital Marketing Medan untuk akuisisi prospek properti." />
+  <link rel="canonical" href="https://fernandesputra.my.id/performa.html" />
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <style>
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(248, 249, 251, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(17, 19, 24, 0.06);
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; display: block; }
+    .nav-links a.active { color: var(--accent, #3d4fe0); font-weight: 600; }
+    .page-hero { padding-top: 132px; padding-bottom: 72px; }
+
+    .perf-trend-card {
+      margin-top: 22px; background: #ffffff; border: 1px solid rgba(17, 19, 24, 0.07);
+      border-radius: 20px; padding: 24px 28px; box-shadow: 0 12px 32px rgba(17, 19, 24, 0.04);
+    }
+    .perf-trend-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .perf-trend-title { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 700; color: #111318; margin: 0; }
+    .perf-trend-title i { color: var(--accent, #3d4fe0); }
+    .perf-trend-legend { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 12px; color: #475569; font-weight: 500; }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .legend-swatch { width: 18px; height: 3px; border-radius: 99px; display: inline-block; }
+    .legend-swatch.solid { background: #3d4fe0; }
+    .legend-swatch.dashed { border-top: 2.5px dashed #f59e0b; height: 0; background: transparent; }
+    .perf-chart-svg { width: 100%; height: auto; display: block; }
+
+    .perf-strategy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
+    .perf-strategy-card {
+      display: flex; align-items: flex-start; gap: 14px; background: #ffffff;
+      border: 1px solid rgba(17, 19, 24, 0.07); border-radius: 18px; padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(17, 19, 24, 0.03);
+    }
+    .perf-strategy-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .perf-strategy-icon.blue { background: rgba(61, 79, 224, 0.1); color: #3d4fe0; }
+    .perf-strategy-icon.amber { background: rgba(245, 158, 11, 0.14); color: #d97706; }
+    .perf-strategy-card h4 { margin: 0 0 5px; font-size: 0.95rem; font-weight: 700; color: #111318; }
+    .perf-strategy-card p { margin: 0; font-size: 13px; line-height: 1.6; color: #64748b; }
+
+    @media (max-width: 720px) {
+      .perf-trend-card { padding: 18px 16px; }
+      .perf-strategy-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <div class="bg-canvas" aria-hidden="true">
+    <svg class="bg-waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g id="waveBack" class="wave-layer">
+        <g class="wave-flow-1">
+          <path d="M-160 620 C 240 430, 540 770, 920 580 C 1220 430, 1380 540, 1620 460" stroke="rgba(17,19,24,0.11)" stroke-width="1.5"/>
+          <path d="M-160 662 C 240 472, 540 812, 920 622 C 1220 472, 1380 582, 1620 502" stroke="rgba(17,19,24,0.075)" stroke-width="1.2"/>
+        </g>
+      </g>
+      <g id="waveFront" class="wave-layer">
+        <g class="wave-flow-2">
+          <path d="M-160 210 C 260 360, 590 92, 980 262 C 1260 392, 1400 212, 1620 282" stroke="rgba(61,79,224,0.15)" stroke-width="1.5"/>
+        </g>
+      </g>
+    </svg>
+    <div class="paper-grain"></div>
+  </div>
+
+  <div id="site-header" style="min-height: 64px;"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Performa Terverifikasi</p>
+            <h1 class="section-title" style="font-size:clamp(2.2rem, 4vw, 3.2rem);">Snapshot Kampanye Iklan</h1>
+            <p class="section-subtitle">
+              Ikhtisar eksekusi Meta, Google, dan TikTok Ads untuk akuisisi prospek properti Medan berbasis optimasi biaya, kualitas klik, dan retensi audiens.
+            </p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Pilih platform iklan">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="google">Google Ads</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="meta">Meta Ads</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tiktok">TikTok Ads</button>
+          </div>
+        </div>
+
+        <div id="panel-google" class="perf-panel active" role="tabpanel">
+          <div class="perf-grid reveal">
+            <div class="perf-card">
+              <div class="perf-card-head">
+                <div>
+                  <h3>Bungsu Project ADS</h3>
+                  <p class="perf-period">Search Campaign · Fokus Akuisisi Lead Lokal</p>
+                </div>
+                <span class="chip chip-emerald">Daya Iklan: Sangat baik</span>
+              </div>
+              <div class="kpi-row">
+                <div class="kpi-item">
+                  <div class="kpi-num">600</div>
+                  <div class="kpi-lbl">Klik Iklan</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">3.072</div>
+                  <div class="kpi-lbl">Tayangan Iklan</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">Rp 2.176</div>
+                  <div class="kpi-lbl">CPC Rata-rata</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">59,55%</div>
+                  <div class="kpi-lbl">% Tayangan Teratas</div>
+                </div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar-meta">
+                  <span>% Tayangan Teratas (Top Impression Rate)</span>
+                  <span>59,55%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:59.55%;"></div></div>
+              </div>
+            </div>
+
+            <div class="perf-card">
+              <div class="perf-card-head">
+                <div>
+                  <h3>SMK Project ADS</h3>
+                  <p class="perf-period">Search Campaign · Optimasi Posisi Teratas &amp; CTR</p>
+                </div>
+                <span class="chip chip-emerald">CTR Aktual 19,07%</span>
+              </div>
+              <div class="kpi-row">
+                <div class="kpi-item">
+                  <div class="kpi-num">380</div>
+                  <div class="kpi-lbl">Klik Iklan</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">1.993</div>
+                  <div class="kpi-lbl">Tayangan Iklan</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">Rp 2.320</div>
+                  <div class="kpi-lbl">CPC Rata-rata</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">68,65%</div>
+                  <div class="kpi-lbl">% Tayangan Teratas</div>
+                </div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar-meta">
+                  <span>% Tayangan Teratas (Top Impression Rate)</span>
+                  <span>68,65%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill emerald" style="width:68.65%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-meta" class="perf-panel" role="tabpanel">
+          <div class="perf-grid">
+            <div class="perf-card">
+              <div class="perf-card-head">
+                <div>
+                  <h3>Kampanye Pesan &amp; Video</h3>
+                  <p class="perf-period">Meta Ads · Fokus Percakapan WhatsApp</p>
+                </div>
+                <span class="chip chip-accent">Messaging</span>
+              </div>
+              <div class="kpi-row">
+                <div class="kpi-item">
+                  <div class="kpi-num">136</div>
+                  <div class="kpi-lbl">Percakapan Pesan Dimulai</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">Rp 3.956</div>
+                  <div class="kpi-lbl">Biaya / Percakapan</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">14.578</div>
+                  <div class="kpi-lbl">Jangkauan (Reach)</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">21.320</div>
+                  <div class="kpi-lbl">Pemutaran Video (Avg 00:07)</div>
+                </div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar-meta">
+                  <span>Hook Rate Video</span>
+                  <span>35% · Hold Rate 9,43%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:35%;"></div></div>
+              </div>
+            </div>
+
+            <div class="perf-card">
+              <div class="perf-card-head">
+                <div>
+                  <h3>Ad Set Lead Agustus</h3>
+                  <p class="perf-period">Meta Ads · Eksperimen Audiens &amp; Kreatif</p>
+                </div>
+                <span class="chip chip-accent">Lead Gen</span>
+              </div>
+              <div class="kpi-row">
+                <div class="kpi-item">
+                  <div class="kpi-num">88</div>
+                  <div class="kpi-lbl">Percakapan Pesan Dimulai</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">Rp 9.848</div>
+                  <div class="kpi-lbl">Biaya / Percakapan</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">11.818</div>
+                  <div class="kpi-lbl">Jangkauan (Reach)</div>
+                </div>
+                <div class="kpi-item">
+                  <div class="kpi-num">A/B</div>
+                  <div class="kpi-lbl">Uji Audiens &amp; Kreatif</div>
+                </div>
+              </div>
+              <p class="perf-note">
+                Pengujian materi video tur rumah, testimoni akad, dan penawaran promo DP ringan menghasilkan efisiensi biaya percakapan yang jauh lebih rendah pada kampanye video messaging.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-tiktok" class="perf-panel" role="tabpanel">
+          <div class="tiktok-summary">
+            <div>
+              <span class="chip chip-accent" style="margin-bottom:14px;">TikTok Ads Manager</span>
+              <h3 style="margin:0 0 10px; font-size:1.4rem; font-weight:800; letter-spacing:-0.025em;">Monitoring Tren Harian Cost vs. CTR Destination</h3>
+              <p style="margin:0; font-size:14.5px; color:var(--ink-secondary); line-height:1.7;">
+                Mengelola kampanye video pendek untuk akuisisi prospek lokal Medan &amp; Deli Serdang dengan pemantauan harian <strong>Cost</strong>, <strong>Impressions</strong>, <strong>CPC (destination)</strong>, dan <strong>CTR (destination)</strong> guna menjaga relevansi kreatif dengan tren Reels &amp; TikTok.
+              </p>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-item">
+                <div class="kpi-num">Short</div>
+                <div class="kpi-lbl">Format Video Vertikal</div>
+              </div>
+              <div class="kpi-item">
+                <div class="kpi-num">Harian</div>
+                <div class="kpi-lbl">Evaluasi Cost &amp; CTR</div>
+              </div>
+              <div class="kpi-item">
+                <div class="kpi-num">4.7K+</div>
+                <div class="kpi-lbl">Total Followers TikTok Brand</div>
+              </div>
+              <div class="kpi-item">
+                <div class="kpi-num">50K+</div>
+                <div class="kpi-lbl">Total Suka Organik</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="perf-trend-card reveal delay-1">
+          <div class="perf-trend-head">
+            <h3 class="perf-trend-title">
+              <i class="fa-solid fa-chart-line"></i> Grafik Tren Interaksi &amp; Tayangan Iklan Properti
+            </h3>
+            <div class="perf-trend-legend">
+              <span class="legend-item"><span class="legend-swatch solid"></span> Impression Tayangan Iklan</span>
+              <span class="legend-item"><span class="legend-swatch dashed"></span> Tontonan Video Organik</span>
+            </div>
+          </div>
+
+          <svg class="perf-chart-svg" viewBox="0 0 800 220" role="img" aria-label="Grafik tren peningkatan tayangan iklan dan tontonan video organik">
+            <g stroke="rgba(17,19,24,0.06)" stroke-width="1">
+              <line x1="56" y1="24" x2="776" y2="24" />
+              <line x1="56" y1="62" x2="776" y2="62" />
+              <line x1="56" y1="100" x2="776" y2="100" />
+              <line x1="56" y1="138" x2="776" y2="138" />
+              <line x1="56" y1="176" x2="776" y2="176" />
+            </g>
+            <g fill="#64748b" font-size="11" font-family="Inter, sans-serif" text-anchor="end">
+              <text x="46" y="28">22k</text>
+              <text x="46" y="66">16k</text>
+              <text x="46" y="104">12k</text>
+              <text x="46" y="142">6k</text>
+              <text x="46" y="180">2k</text>
+            </g>
+            <polygon points="80,174 252,146 424,116 596,96 768,78 768,176 80,176" fill="rgba(61,79,224,0.08)" />
+            <polyline points="80,164 252,130 424,96 596,58 768,30" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="80,174 252,146 424,116 596,96 768,78" fill="none" stroke="#3d4fe0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <g fill="#f59e0b" stroke="#ffffff" stroke-width="2">
+              <circle cx="80" cy="164" r="4.5" />
+              <circle cx="252" cy="130" r="4.5" />
+              <circle cx="424" cy="96" r="4.5" />
+              <circle cx="596" cy="58" r="4.5" />
+              <circle cx="768" cy="30" r="4.5" />
+            </g>
+            <g fill="#3d4fe0" stroke="#ffffff" stroke-width="2">
+              <circle cx="80" cy="174" r="4.5" />
+              <circle cx="252" cy="146" r="4.5" />
+              <circle cx="424" cy="116" r="4.5" />
+              <circle cx="596" cy="96" r="4.5" />
+              <circle cx="768" cy="78" r="4.5" />
+            </g>
+            <g fill="#64748b" font-size="11.5" font-family="Inter, sans-serif" text-anchor="middle">
+              <text x="80" y="202">Minggu 1</text>
+              <text x="252" y="202">Minggu 2</text>
+              <text x="424" y="202">Minggu 3</text>
+              <text x="596" y="202">Minggu 4</text>
+              <text x="768" y="202">Minggu 5</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="perf-strategy-grid reveal delay-2">
+          <div class="perf-strategy-card">
+            <div class="perf-strategy-icon blue">
+              <i class="fa-solid fa-location-crosshairs"></i>
+            </div>
+            <div>
+              <h4>Targeting Audiens Lokal Medan &amp; Sekitarnya</h4>
+              <p>Kampanye difokuskan pada demografi usia produktif pencari rumah pertama di Medan, Deli Serdang, dan sekitarnya dengan <em>copywriting</em> persuasif <strong>#GampangPunyaRumah</strong>.</p>
+            </div>
+          </div>
+          <div class="perf-strategy-card">
+            <div class="perf-strategy-icon amber">
+              <i class="fa-solid fa-flask"></i>
+            </div>
+            <div>
+              <h4>A/B Testing Konten Kreatif</h4>
+              <p>Melakukan evaluasi rutin antar video tur perumahan, testimoni akad, serta promo cashback untuk menekan Cost Per Click (CPC) hingga tingkat optimal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/layout.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: portalbungsuland.com — Fernandes Putra Pasaribu</title>
+  <meta name="description" content="Studi kasus pembangunan sistem operasional properti portalbungsuland.com (bungsuland-app) berbasis Laravel &amp; MySQL oleh Fernandes Putra Pasaribu." />
+  <link rel="canonical" href="https://fernandesputra.my.id/projects/portal-bungsuland.html" />
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+
+  <style>
+    /* Samakan header dengan index.html, karya.html, dan galeri.html */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(248, 249, 251, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(17, 19, 24, 0.06);
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+    }
+    .nav-links a.active {
+      color: var(--accent, #3d4fe0);
+      font-weight: 600;
+    }
+
+    /* Jarak atas agar tidak tertutup fixed header */
+    .case-hero {
+      padding-top: 132px;
+      padding-bottom: 48px;
+    }
+    .case-cover {
+      margin-top: 32px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(17, 19, 24, 0.08);
+      box-shadow: 0 14px 38px rgba(17, 19, 24, 0.06);
+    }
+    .case-cover img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Rapikan galeri slide */
+    .slide-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #f8f9fb;
+      display: block;
+    }
+
+    /* Pastikan Lightbox selalu di atas header */
+    .lightbox {
+      z-index: 9999 !important;
+      padding: 24px !important;
+      box-sizing: border-box;
+    }
+    .lightbox-img {
+      max-height: 82vh !important;
+      max-width: 90vw !important;
+      width: auto !important;
+      height: auto !important;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <!-- Interactive SVG Wave Background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <svg class="bg-waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g id="waveBack" class="wave-layer">
+        <g class="wave-flow-1">
+          <path d="M-160 620 C 240 430, 540 770, 920 580 C 1220 430, 1380 540, 1620 460" stroke="rgba(17,19,24,0.11)" stroke-width="1.5"/>
+          <path d="M-160 662 C 240 472, 540 812, 920 622 C 1220 472, 1380 582, 1620 502" stroke="rgba(17,19,24,0.07)" stroke-width="1.2"/>
+        </g>
+      </g>
+      <g id="waveFront" class="wave-layer">
+        <g class="wave-flow-2">
+          <path d="M-160 210 C 260 360, 590 92, 980 262 C 1260 392, 1400 212, 1620 282" stroke="rgba(61,79,224,0.14)" stroke-width="1.5"/>
+          <path d="M-160 250 C 260 400, 590 132, 980 302 C 1260 432, 1400 252, 1620 322" stroke="rgba(61,79,224,0.08)" stroke-width="1.1"/>
+        </g>
+      </g>
+    </svg>
+    <div class="paper-grain"></div>
+  </div>
+
+  <div id="site-header" style="min-height: 64px;"></div>
+
+  <main>
+    <!-- Case Study Hero -->
+    <section id="overview" class="case-hero">
+      <div class="container">
+        <a href="../karya.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Kembali ke Karya</a>
+        <div class="reveal is-visible">
+          <p class="eyebrow">Case Study 01 · Web Application</p>
+          <h1 class="hero-name" style="font-size:clamp(2.2rem, 4.4vw, 3.6rem);">
+            Bungsuland Dashboard<br /><span style="color:var(--ink-muted);">portalbungsuland.com</span>
+          </h1>
+          <p class="section-subtitle" style="max-width:68ch;">
+            Sistem manajemen terpadu untuk operasional properti yang dirancang dan dibangun langsung guna menyatukan pemantauan penjualan, KPI sales harian, progres konstruksi lapangan, kelengkapan berkas KPR, siteplan interaktif, hingga penjadwalan akad &amp; BAST.
+          </p>
+        </div>
+
+        <div class="case-meta-grid reveal">
+          <div class="stat-card">
+            <div class="stat-label" style="margin-top:0; margin-bottom:6px;">Peran</div>
+            <div style="font-weight:700; font-size:15px;">Builder &amp; Head of Digital Marketing</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" style="margin-top:0; margin-bottom:6px;">Tech Stack</div>
+            <div style="font-weight:700; font-size:15px;">Laravel · PHP · MySQL · SSL</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" style="margin-top:0; margin-bottom:6px;">Hak Akses</div>
+            <div style="font-weight:700; font-size:15px;">16 Level Role Pengguna</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" style="margin-top:0; margin-bottom:6px;">Akses Perangkat</div>
+            <div style="font-weight:700; font-size:15px;">Responsif Desktop &amp; Mobile</div>
+          </div>
+        </div>
+
+        <div class="case-cover reveal">
+          <img src="../assets/bungsuland/01-cover.jpg" alt="Tampilan login portalbungsuland.com pada smartphone dan laptop" width="1400" height="788" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Core Modules -->
+    <section id="modules" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Arsitektur Fitur</p>
+            <h2 class="section-title">6 Modul Inti Sistem</h2>
+            <p class="section-subtitle">Terhubung, terukur, dan terkendali — satu sumber data lintas divisi sales, admin/CS, produksi, dan manajemen.</p>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <div class="module-card reveal">
+            <span class="chip chip-accent">01 · Executive Overview</span>
+            <h3>Dashboard Utama &amp; Portofolio Proyek</h3>
+            <p>Menampilkan target vs. realisasi omzet dan unit tahunan, filter periode bulan/tahun, grafik tren bulanan, serta distribusi akad di berbagai proyek (Bungsu Sierra, Altavia, Rivera, Perak, Mulia Asri, Surya Regency, Airgold, Garden, dll.).</p>
+          </div>
+
+          <div class="module-card reveal delay-1">
+            <span class="chip chip-accent">02 · Sales Performance</span>
+            <h3>Evaluasi KPI Sales &amp; Aktivitas Harian</h3>
+            <p>Perbandingan Closing vs. Akad per proyek dan per sales lengkap dengan bobot performa, periode cut-off otomatis, serta input aktivitas harian (IG/TikTok, FB Marketplace, WA Broadcast, Live TikTok, iklan, database, kunjungan proyek) beserta bukti kerja.</p>
+          </div>
+
+          <div class="module-card reveal">
+            <span class="chip chip-accent">03 · Site Production</span>
+            <h3>Dashboard Produksi &amp; Progres Konstruksi</h3>
+            <p>Pemantauan dari level master proyek dan kavling hingga rincian item pekerjaan (persiapan, struktur, finishing): volume, satuan, biaya (Rp), bobot (%), progres fisik, SPV/mandor, dan unggah foto riwayat bukti progres lapangan.</p>
+          </div>
+
+          <div class="module-card reveal delay-1">
+            <span class="chip chip-accent">04 · Customer Pipeline</span>
+            <h3>Monitoring Pipeline Konsumen &amp; Antrian Akad</h3>
+            <p>Melacak perjalanan konsumen per proyek dari closing, pemberkasan KPR, SP3K, antrian akad (checklist 9 tahap seperti tanda tangan berkas FLPP &amp; LPA), hingga serah terima kunci (BAST).</p>
+          </div>
+
+          <div class="module-card reveal">
+            <span class="chip chip-accent">05 · Interactive Map</span>
+            <h3>Proyek &amp; Blok (Siteplan Visual)</h3>
+            <p>Peta blok kavling interaktif berkode warna status (<strong>Tersedia</strong>, <strong>Booking</strong>, <strong>Akad</strong>). Setiap blok dapat diklik langsung dari desktop maupun ponsel untuk memeriksa nama konsumen, sales, dan tahap progres.</p>
+          </div>
+
+          <div class="module-card reveal delay-1">
+            <span class="chip chip-accent">06 · KPR &amp; Administration</span>
+            <h3>Manajemen Data Konsumen &amp; Berkas KPR</h3>
+            <p>Monitoring kelengkapan berkas KPR (status 8/8 Verified, Perlu Revisi, dan alert SLA &gt; 14 hari), fitur Pindah Blok, Ganti Data, Pengembalian Dana, Konsumen Batal, Penjadwalan BAST, filter fleksibel, serta export Excel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-Slide Interactive Gallery -->
+    <section id="screens" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Galeri Presentasi Sistem</p>
+            <h2 class="section-title">10 Tampilan Modul Nyata</h2>
+            <p class="section-subtitle">Klik slide mana saja untuk membuka pratinjau penuh (mendukung tombol panah kiri/kanan dan Escape).</p>
+          </div>
+        </div>
+
+        <div class="slide-gallery">
+          <button type="button" class="slide-card reveal" data-lightbox-src="../assets/bungsuland/01-cover.jpg" data-lightbox-caption="01. Halaman Login Terenkripsi SSL — portalbungsuland.com (Responsif Desktop &amp; Mobile)">
+            <img src="../assets/bungsuland/01-cover.jpg" alt="Login portalbungsuland.com" loading="lazy" />
+            <div class="slide-card-body"><strong>01. Cover &amp; Login SSL</strong><span>Akses responsif desktop &amp; mobile</span></div>
+          </button>
+
+          <button type="button" class="slide-card reveal delay-1" data-lightbox-src="../assets/bungsuland/02-dashboard-utama.jpg" data-lightbox-caption="02. Dashboard Utama — Ringkasan KPI Sales, Produksi, Monitoring Konsumen, dan Target Omzet">
+            <img src="../assets/bungsuland/02-dashboard-utama.jpg" alt="Dashboard Utama Bungsuland" loading="lazy" />
+            <div class="slide-card-body"><strong>02. Dashboard Utama</strong><span>Target omzet, unit, dan tren bulanan</span></div>
+          </button>
+
+          <button type="button" class="slide-card reveal" data-lightbox-src="../assets/bungsuland/03-portofolio-proyek.jpg" data-lightbox-caption="03. Ringkasan Portofolio Bungsuland Project — Perbandingan Closing &amp; Akad per Proyek">
+            <img src="../assets/bungsuland/03-portofolio-proyek.jpg" alt="Ringkasan Portofolio Proyek" loading="lazy" />
+            <div class="slide-card-body"><strong>03. Portofolio &amp; Tren Proyek</strong><span>Distribusi akad &amp; ranking penjualan</span></div>
+          </button>
+
+          <button type="button" class="slide-card reveal delay-1" data-lightbox-src="../assets/bungsuland/04-kpi-sales-mobile.jpg" data-lightbox-caption="04. Performance KPI Sales (Mobile) — Perbandingan Total Closing vs. Akad">
+            <img src="../assets/bungsuland/04-kpi-sales-mobile.jpg" alt="Performance KPI Sales Mobile" loading="lazy" />
+            <div class="slide-card-body"><strong>04. KPI Sales (Mobile View)</strong><span>Filter sales, bulan/tahun, &amp; rentang</span></div>
+          </button>
+
+          <button type="button" class="slide-card reveal" data-lightbox-src="../assets/bungsuland/05-evaluasi-kpi.jpg" data-lightbox-caption="05. Evaluasi KPI Individual — Closing per Sales, Akad per Sales, dan Skor KPI Harian">
+            <img src="../assets/bungsuland/05-evaluasi-kpi.jpg" alt="Evaluasi KPI Individual" loading="lazy" />
+            <div class="slide-card-body"><strong>05. Evaluasi KPI Individual</strong><span>Grafik closing &amp; akad per anggota tim</span></div>
+          </button>
+
+          <button type="button" class="slide-card reveal delay-1" data-lightbox-src="../assets/bungsuland/06-kpi-individual.jpg" data-lightbox-caption="06. Input Aktivitas Harian &amp; Kalender Cut-Off Otomatis — Penilaian Berbasis Bobot Poin">
+            <img src="../assets/bungsuland/06-kpi-individual.jpg" alt="Input KPI Harian dan Cut-Off" loading="lazy" />
+            <div class="slide-card-body"><strong>06. Kalender Cut-Off &amp; Tugas Harian</strong><span>Skor aktivitas harian, closing &amp; akad</span></div>
+          </button>
+
+          <button type="button" class="slide-card reveal" data-lightbox-src="../assets/bungsuland/07-produksi-konstruksi.jpg" data-lightbox-caption="07. Dashboard Produksi &amp; Progres Konstruksi — Rincian Item, Bobot (%), dan Bukti Foto">
+            <img src="../assets/bungsuland/07-produksi-konstruksi.jpg" alt="Dashboard Produksi dan Konstruksi" loading="lazy" />
+            <div class="slide-card-body"><strong>07. Produksi &amp; Konstruksi</strong><span>Master unit, RAB, &amp; riwayat bukti progres</span></div>
+          </button>
+
+          <button type="button" class="slide-card reveal delay-1" data-lightbox-src="../assets/bungsuland/08-pipeline-konsumen.jpg" data-lightbox-caption="08. Monitoring Pipeline Konsumen — SP3K, Antrian Akad (Checklist), hingga Penjadwalan BAST">
+            <img src="../assets/bungsuland/08-pipeline-konsumen.jpg" alt="Monitoring Pipeline Konsumen" loading="lazy" />
+            <div class="slide-card-body"><strong>08. Pipeline Konsumen &amp; Akad</strong><span>Checklist SP3K, FLPP, LPA, hingga BAST</span></div>
+          </button>
+
+          <button type="button" class="slide-card reveal" data-lightbox-src="../assets/bungsuland/09-siteplan-visual.jpg" data-lightbox-caption="09. Proyek &amp; Blok (Siteplan Visual Interaktif) — Status Tersedia, Booking, dan Akad">
+            <img src="../assets/bungsuland/09-siteplan-visual.jpg" alt="Siteplan Visual Interaktif" loading="lazy" />
+            <div class="slide-card-body"><strong>09. Siteplan Visual Interaktif</strong><span>Klik kavling untuk detail pembeli &amp; sales</span></div>
+          </button>
+
+          <button type="button" class="slide-card reveal delay-1" data-lightbox-src="../assets/bungsuland/10-berkas-kpr.jpg" data-lightbox-caption="10. Manajemen Data Konsumen &amp; Berkas KPR — Status Verifikasi 8/8 dan Peringatan SLA &gt; 14 Hari">
+            <img src="../assets/bungsuland/10-berkas-kpr.jpg" alt="Manajemen Berkas KPR" loading="lazy" />
+            <div class="slide-card-body"><strong>10. Data Konsumen &amp; Berkas KPR</strong><span>Verifikasi berkas, SLA, &amp; export Excel</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section">
+      <div class="container-narrow" style="text-align:center;">
+        <div class="reveal">
+          <p class="eyebrow">Diskusi Sistem Serupa?</p>
+          <h2 class="section-title">Butuh dashboard operasional atau sistem internal untuk tim Anda?</h2>
+          <p class="section-subtitle" style="margin-inline:auto;">
+            Mulai dari perancangan alur data, dashboard penjualan, pelacakan KPI, hingga integrasi dengan aktivitas pemasaran digital.
+          </p>
+          <div class="hero-ctas" style="justify-content:center; margin-top:28px;">
+            <a href="https://wa.me/6287823760741?text=Halo%20Fernandes,%20saya%20melihat%20case%20study%20portalbungsuland.com%20dan%20ingin%20diskusi." target="_blank" rel="noreferrer" class="btn btn-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> Hubungi via WhatsApp
+            </a>
+            <a href="../karya.html" class="btn btn-secondary">
+              <i class="fa-solid fa-arrow-left"></i> Kembali ke Karya
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pratinjau slide">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    <button id="lightboxPrev" class="lightbox-prev" type="button" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+    <button id="lightboxNext" class="lightbox-next" type="button" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/layout.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

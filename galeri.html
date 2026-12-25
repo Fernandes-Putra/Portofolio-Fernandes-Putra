@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri &amp; Dokumentasi — Fernandes Putra | Praktisi Digital Marketing Medan</title>
+  <meta name="description" content="Dokumentasi kegiatan training Bungsuland Academy, sharing session, dan presentasi strategi oleh Fernandes Putra, Praktisi Digital Marketing Medan." />
+  <link rel="canonical" href="https://fernandesputra.my.id/galeri.html" />
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <style>
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(248, 249, 251, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(17, 19, 24, 0.06);
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; display: block; }
+    .nav-links a.active { color: var(--accent, #3d4fe0); font-weight: 600; }
+    .page-hero { padding-top: 132px; padding-bottom: 72px; }
+
+    /* Grid Galeri Foto Bersih (4 Kolom) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px 18px;
+    }
+    .gallery-item {
+      margin: 0;
+      cursor: pointer;
+    }
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e9eef5;
+      box-shadow: 0 6px 20px rgba(17, 19, 24, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .gallery-item:hover .gallery-thumb {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(17, 19, 24, 0.12);
+    }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover .gallery-thumb img {
+      transform: scale(1.05);
+    }
+    .gallery-caption {
+      margin: 10px 4px 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #475569;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Pastikan Lightbox selalu di atas header */
+    .lightbox {
+      z-index: 9999 !important;
+      padding: 24px !important;
+      box-sizing: border-box;
+    }
+    .lightbox-img {
+      max-height: 82vh !important;
+      max-width: 90vw !important;
+      width: auto !important;
+      height: auto !important;
+      object-fit: contain;
+    }
+
+    @media (max-width: 1024px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 12px;
+      }
+      .gallery-caption {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <div class="bg-canvas" aria-hidden="true">
+    <svg class="bg-waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g id="waveBack" class="wave-layer">
+        <g class="wave-flow-1">
+          <path d="M-160 620 C 240 430, 540 770, 920 580 C 1220 430, 1380 540, 1620 460" stroke="rgba(17,19,24,0.11)" stroke-width="1.5"/>
+          <path d="M-160 662 C 240 472, 540 812, 920 622 C 1220 472, 1380 582, 1620 502" stroke="rgba(17,19,24,0.075)" stroke-width="1.2"/>
+        </g>
+      </g>
+      <g id="waveFront" class="wave-layer">
+        <g class="wave-flow-2">
+          <path d="M-160 210 C 260 360, 590 92, 980 262 C 1260 392, 1400 212, 1620 282" stroke="rgba(61,79,224,0.15)" stroke-width="1.5"/>
+        </g>
+      </g>
+    </svg>
+    <div class="paper-grain"></div>
+  </div>
+
+  <div id="site-header" style="min-height: 64px;"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom:40px;">
+          <div>
+            <p class="eyebrow">Dokumentasi</p>
+            <h1 class="section-title" style="font-size:clamp(2.2rem, 4vw, 3.2rem);">Galeri Kegiatan</h1>
+            <p class="section-subtitle">Momen sharing session, pelatihan dan aktivitas lapangan bersama tim.</p>
+          </div>
+          <span class="mono" style="font-size:12px; color:var(--ink-muted);">Klik foto untuk memperbesar</span>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <figure class="gallery-item" data-lightbox-src="assets/docs/sharing-aksi-150m.png" data-lightbox-caption="Fernandes Putra menjadi pembicara pada sesi sharing AKSI 150 M.">
+            <div class="gallery-thumb">
+              <img src="assets/docs/sharing-aksi-150m.png" alt="Sharing Session AKSI 150 M" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Berbagi materi di sesi sharing AKSI 150 M</figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox-src="assets/docs/classroom-presentation.png" data-lightbox-caption="Sesi pemaparan materi di kelas Bungsuland Academy.">
+            <div class="gallery-thumb">
+              <img src="assets/docs/classroom-presentation.png" alt="Presentasi Bungsuland Academy" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Pemaparan materi di kelas Bungsuland Academy</figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox-src="assets/docs/funnel-session.jpg" data-lightbox-caption="Sesi diskusi dan pemaparan marketing funnel di Bungsuland Academy.">
+            <div class="gallery-thumb">
+              <img src="assets/docs/funnel-session.jpg" alt="Sesi Marketing Funnel" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Diskusi &amp; pemaparan marketing funnel</figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox-src="assets/docs/Presentasi-Program-KPR.jpeg" data-lightbox-caption="Presentasi Program KPR di area proyek perumahan.">
+            <div class="gallery-thumb">
+              <img src="assets/docs/Presentasi-Program-KPR.jpeg" alt="Presentasi Program KPR" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Presentasi Program KPR di area proyek</figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox-src="assets/docs/academy-modern.jpg" data-lightbox-caption="Suasana kelas dan diskusi interaktif Bungsuland Academy.">
+            <div class="gallery-thumb">
+              <img src="assets/docs/academy-modern.jpg" alt="Diskusi Bungsuland Academy" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Diskusi &amp; mentoring tim Bungsuland Academy</figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox-src="assets/docs/academy-team.jpg" data-lightbox-caption="Foto bersama peserta pelatihan Bungsuland Academy.">
+            <div class="gallery-thumb">
+              <img src="assets/docs/academy-team.jpg" alt="Peserta Bungsuland Academy" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Foto bersama peserta Bungsuland Academy</figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox-src="assets/docs/event-stage.jpg" data-lightbox-caption="Dokumentasi panggung acara dan presentasi kegiatan.">
+            <div class="gallery-thumb">
+              <img src="assets/docs/event-stage.jpg" alt="Dokumentasi acara panggung" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Dokumentasi panggung &amp; event lapangan</figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox-src="assets/docs/directing-lapangan-fernandes-putra.png" data-lightbox-caption="Mengarahkan jalannya acara dan tim produksi di lapangan.">
+            <div class="gallery-thumb">
+              <img src="assets/docs/directing-lapangan-fernandes-putra.png" alt="Directing acara dan tim di lapangan" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Directing acara &amp; tim di lapangan</figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox-src="assets/docs/akad-massal-bri.jpg" data-lightbox-caption="Dokumentasi kegiatan Akad Massal bersama Bank BRI dan tim Bungsuland Property.">
+            <div class="gallery-thumb">
+              <img src="assets/docs/akad-massal-bri.jpg" alt="Akad Massal Bungsuland Property bersama Bank BRI" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Akad Massal bersama Bank BRI</figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox-src="assets/raker-bungsuland.jpg.jpg" data-lightbox-caption="Rapat Kerja (Annual Meeting) 2026 Bungsuland Property bersama seluruh tim.">
+            <div class="gallery-thumb">
+              <img src="assets/raker-bungsuland.jpg.jpg" alt="2026 Annual Meeting Bungsuland Property" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Annual Meeting 2026 Bungsuland Property</figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox-src="assets/bungsuland/02-dashboard-utama.jpg" data-lightbox-caption="Rollout dan sosialisasi aplikasi internal portalbungsuland.com.">
+            <div class="gallery-thumb">
+              <img src="assets/bungsuland/02-dashboard-utama.jpg" alt="Dashboard portalbungsuland.com" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">Sosialisasi aplikasi portalbungsuland.com</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    <button id="lightboxPrev" class="lightbox-prev" type="button" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+    <button id="lightboxNext" class="lightbox-next" type="button" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/layout.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

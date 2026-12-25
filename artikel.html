@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel &amp; Insight — Fernandes Putra</title>
+  <meta name="description" content="Catatan lapangan seputar strategi paid ads properti Medan, SEO &amp; AEO/GEO, automasi AI, manajemen tim lapangan, dan studi kasus pemasaran digital." />
+  <link rel="canonical" href="https://fernandesputra.my.id/artikel.html" />
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="favicon.jpg" />
+  <link rel="apple-touch-icon" href="favicon.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <style>
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(248, 249, 251, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(17, 19, 24, 0.06);
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; display: block; }
+    .nav-links a.active { color: var(--accent, #3d4fe0); font-weight: 600; }
+
+    .articles-page {
+      padding-top: 132px;
+      padding-bottom: 84px;
+    }
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+    .page-head-left { max-width: 620px; }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent, #3d4fe0);
+      margin-bottom: 10px;
+    }
+    .page-title {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #111318;
+    }
+    .page-sub {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: #475569;
+    }
+    .head-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .article-card {
+      background: #ffffff;
+      border: 1px solid rgba(17, 19, 24, 0.07);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(17, 19, 24, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .article-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(17, 19, 24, 0.08);
+      border-color: rgba(61, 79, 224, 0.25);
+    }
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #f1f5f9;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(17, 19, 24, 0.06);
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .article-card:hover .card-thumb img {
+      transform: scale(1.04);
+    }
+    .card-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eef2ff 0%, #f1f5f9 100%);
+      color: var(--accent, #3d4fe0);
+      font-size: 2rem;
+    }
+    .card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+    .card-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: var(--accent, #3d4fe0);
+      font-weight: 600;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.38;
+      letter-spacing: -0.015em;
+      color: #111318;
+    }
+    .card-excerpt {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #475569;
+      flex-grow: 1;
+    }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent, #3d4fe0);
+      margin-top: auto;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    @media (max-width: 1024px) {
+      .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .articles-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <div class="bg-canvas" aria-hidden="true">
+    <svg class="bg-waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g id="waveBack" class="wave-layer">
+        <g class="wave-flow-1">
+          <path d="M-160 620 C 240 430, 540 770, 920 580 C 1220 430, 1380 540, 1620 460" stroke="rgba(17,19,24,0.11)" stroke-width="1.5"/>
+          <path d="M-160 662 C 240 472, 540 812, 920 622 C 1220 472, 1380 582, 1620 502" stroke="rgba(17,19,24,0.075)" stroke-width="1.2"/>
+        </g>
+      </g>
+      <g id="waveFront" class="wave-layer">
+        <g class="wave-flow-2">
+          <path d="M-160 210 C 260 360, 590 92, 980 262 C 1260 392, 1400 212, 1620 282" stroke="rgba(61,79,224,0.15)" stroke-width="1.5"/>
+        </g>
+      </g>
+    </svg>
+    <div class="paper-grain"></div>
+  </div>
+
+  <div id="site-header" style="min-height: 64px;"></div>
+
+  <main class="articles-page">
+    <div class="container">
+      <div class="page-head reveal">
+        <div class="page-head-left">
+          <p class="eyebrow">Tulisan &amp; Insight</p>
+          <h1 class="page-title">Artikel &amp; Catatan Praktisi</h1>
+          <p class="page-sub">
+            Catatan lapangan seputar strategi paid ads properti Medan, konten organik, eksekusi tim, dan pembangunan sistem pemasaran modern.
+          </p>
+        </div>
+      </div>
+
+      <div class="articles-grid">
+
+        <!-- 0. Bungsuland Dashboard (portalbungsuland.com) -->
+        <article class="article-card reveal">
+          <a href="artikel/portal-bungsuland-dashboard.html" class="card-thumb">
+            <img src="assets/bungsuland/01-cover.jpg" alt="Bungsuland Dashboard portalbungsuland.com" />
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">PropTech &amp; Sistem</span>
+              <span>Des 2026</span>
+            </div>
+            <h2 class="card-title">
+              <a href="artikel/portal-bungsuland-dashboard.html">
+                Membangun Bungsuland Dashboard (portalbungsuland.com) dengan Laravel &amp; MySQL
+              </a>
+            </h2>
+            <p class="card-excerpt">
+              Menyatukan data marketing, KPI sales, administrasi KPR, dan progres lapangan dalam satu sistem internal responsif.
+            </p>
+            <a href="artikel/portal-bungsuland-dashboard.html" class="card-link">
+              Baca Artikel <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 1. Praktisi Digital Marketing Medan (Manajemen Tim Lapangan) -->
+        <article class="article-card reveal">
+          <a href="artikel/praktisi-digital-marketing-medan-manajemen-tim-lapangan.html" class="card-thumb">
+            <img src="assets/directing-lapangan-fernandes-putra.png" alt="Praktisi Digital Marketing Medan memimpin directing lapangan" />
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Digital Marketing</span>
+              <span>Nov 2026</span>
+            </div>
+            <h2 class="card-title">
+              <a href="artikel/praktisi-digital-marketing-medan-manajemen-tim-lapangan.html">
+                Bukan Sekadar Angka di Dasbor: Menguasai Eksekusi Lapangan &amp; Tim Kreatif
+              </a>
+            </h2>
+            <p class="card-excerpt">
+              Peran koordinasi tim, show directing acara, dan sinkronisasi kampanye online-to-offline di lapangan.
+            </p>
+            <a href="artikel/praktisi-digital-marketing-medan-manajemen-tim-lapangan.html" class="card-link">
+              Baca Artikel <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. Menata Ulang Ekosistem Pemasaran -->
+        <article class="article-card reveal">
+          <a href="artikel/praktisi-digital-marketing-medan.html" class="card-thumb">
+            <img src="assets/modern-marketing-framework-2026.jpg" alt="Modern Marketing Framework 2026" />
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">AEO / GEO &amp; SEO</span>
+              <span>Sep 2026</span>
+            </div>
+            <h2 class="card-title">
+              <a href="artikel/praktisi-digital-marketing-medan.html">
+                Menata Ulang Ekosistem Pemasaran: Catatan Praktisi Digital Marketing Medan
+              </a>
+            </h2>
+            <p class="card-excerpt">
+              Peta kerja 5 pilar merapikan ekosistem digital: AI Search (AEO/GEO), SEO otoritas, hingga validasi funnel iklan.
+            </p>
+            <a href="artikel/praktisi-digital-marketing-medan.html" class="card-link">
+              Baca Artikel <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. Optimasi Funnel Iklan Berbayar -->
+        <article class="article-card reveal">
+          <a href="artikel/iklan-properti.html" class="card-thumb">
+            <img src="assets/raker-bungsuland.jpg.jpg" alt="Annual Meeting Bungsuland Property 2026" />
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Meta &amp; TikTok Ads</span>
+              <span>Agu 2026</span>
+            </div>
+            <h2 class="card-title">
+              <a href="artikel/iklan-properti.html">
+                Optimasi Funnel Iklan Berbayar untuk Industri Properti di Pasar Medan
+              </a>
+            </h2>
+            <p class="card-excerpt">
+              Strategi mengintegrasikan Meta Ads dan TikTok Ads berbasis data terukur untuk menghasilkan qualified leads.
+            </p>
+            <a href="artikel/iklan-properti.html" class="card-link">
+              Baca Artikel <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. Sierra Award -->
+        <article class="article-card reveal">
+          <a href="artikel/sierra-award.html" class="card-thumb">
+            <img src="assets/award-bungsu-sierra.jpg" alt="Penghargaan Bungsuland Property Bungsu Sierra" />
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Prestasi &amp; Industri</span>
+              <span>2026</span>
+            </div>
+            <h2 class="card-title">
+              <a href="artikel/sierra-award.html">
+                Bungsuland Property Raih Penghargaan Lewat Proyek Perumahan Bungsu Sierra
+              </a>
+            </h2>
+            <p class="card-excerpt">
+              Apresiasi atas konsistensi mutu kawasan, legalitas terjamin, dan penetrasi pasar Perumahan Bungsu Sierra.
+            </p>
+            <a href="artikel/sierra-award.html" class="card-link">
+              Baca Artikel <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. Sinergi Marketing & Sales -->
+        <article class="article-card reveal">
+          <a href="artikel/sinergi-sales.html" class="card-thumb">
+            <img src="assets/akad-massal-bri.jpg" alt="Dokumentasi Akad Massal Bungsuland bersama Bank BRI" />
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Strategi Pertumbuhan</span>
+              <span>2026</span>
+            </div>
+            <h2 class="card-title">
+              <a href="artikel/sinergi-sales.html">
+                Sinergi Tim Marketing &amp; Sales: Menghubungkan Lead Digital ke Closing Nyata
+              </a>
+            </h2>
+            <p class="card-excerpt">
+              Membangun SLA respon cepat dan kualifikasi prospek agar lead digital berubah menjadi akad nyata.
+            </p>
+            <a href="artikel/sinergi-sales.html" class="card-link">
+              Baca Artikel <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 6. Automasi AI -->
+        <article class="article-card reveal">
+          <a href="artikel/automasi-ai.html" class="card-thumb">
+            <img src="assets/workflow-ai-fernandes-putra.jpeg" alt="Memanfaatkan AI & Workflow Otomatis untuk Efisiensi Skala Konten Digital" />
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Automasi &amp; AI</span>
+              <span>2026</span>
+            </div>
+            <h2 class="card-title">
+              <a href="artikel/automasi-ai.html">
+                Memanfaatkan AI &amp; Workflow Otomatis untuk Efisiensi Skala Konten Digital
+              </a>
+            </h2>
+            <p class="card-excerpt">
+              Pendekatan praktis mengotomasi alur kerja produksi konten dan pemasaran agar tim fokus pada strategi.
+            </p>
+            <a href="artikel/automasi-ai.html" class="card-link">
+              Baca Artikel <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/layout.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
