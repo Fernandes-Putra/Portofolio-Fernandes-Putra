@@ -50,6 +50,15 @@
       </header>
 
       <nav id="mobileNav" class="mobile-nav" aria-label="Navigasi seluler">
+        <div class="mobile-nav-top">
+          <a href="${base}index.html" class="brand" style="border:none; padding:0;">
+            <img src="${base}favicon.jpg" alt="Logo Fernandes Putra" class="brand-logo" />
+            <span>Fernandes Putra</span>
+          </a>
+          <button id="mobileNavClose" type="button" aria-label="Tutup menu navigasi" style="width:34px; height:34px; border-radius:999px; border:1px solid var(--line-strong); background:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
         <a href="${base}index.html">Beranda</a>
         <a href="${base}tentang.html">Tentang</a>
         <a href="${base}karya.html">Karya &amp; Brand</a>
@@ -95,5 +104,52 @@
       <span>WhatsApp</span>
     `;
     document.body.appendChild(waLink);
+  }
+
+  // 4. Sinkronisasi backdrop & tutup drawer mobile
+  const mobileNav = document.getElementById('mobileNav');
+  const menuToggle = document.getElementById('menuToggle');
+  const closeBtn = document.getElementById('mobileNavClose');
+
+  function syncBodyBackdrop() {
+    const isOpen = !!(mobileNav && mobileNav.classList.contains('open'));
+    document.body.classList.toggle('mobile-nav-open', isOpen);
+    if (menuToggle) menuToggle.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  if (mobileNav && menuToggle) {
+    const observer = new MutationObserver(syncBodyBackdrop);
+    observer.observe(mobileNav, { attributes: true, attributeFilter: ['class'] });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        syncBodyBackdrop();
+      });
+    }
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        syncBodyBackdrop();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileNav.classList.contains('open')) return;
+      if (!mobileNav.contains(e.target) && !menuToggle.contains(e.target)) {
+        mobileNav.classList.remove('open');
+        syncBodyBackdrop();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+        mobileNav.classList.remove('open');
+        syncBodyBackdrop();
+      }
+    });
+
+    syncBodyBackdrop();
   }
 })();
