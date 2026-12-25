@@ -1790,3 +1790,50 @@ body.mobile-nav-open::after {
     padding-bottom: 84px;
   }
 }
+
+/* ==========================================================================
+   Final Mobile Drawer Compact Override (iPhone SE, iPhone 16, Galaxy A55)
+   ========================================================================== */
+@media (max-width: 980px) {
+  nav#mobileNav.mobile-nav {
+    display: none;
+  }
+
+  nav#mobileNav.mobile-nav.open {
+    display: flex !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: min(80vw, 296px) !important;
+    max-width: 296px !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding: 14px 16px 18px !important;
+    gap: 2px !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    border-radius: 0 20px 20px 0 !important;
+    z-index: 9999 !important;
+  }
+
+  nav#mobileNav.mobile-nav > a,
+  nav#mobileNav.mobile-nav.open > a {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 9px 10px !important;
+    font-size: 0.92rem !important;
+    line-height: 1.25 !important;
+  }
+
+  nav#mobileNav.mobile-nav .btn,
+  nav#mobileNav.mobile-nav .btn-primary,
+  nav#mobileNav.mobile-nav.open .btn,
+  nav#mobileNav.mobile-nav.open .btn-primary {
+    flex: 0 0 auto !important;
+    margin-top: 10px !important;
+    padding: 10px 14px !important;
+    font-size: 0.88rem !important;
+  }
+}
