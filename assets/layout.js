@@ -137,7 +137,11 @@
 
     document.addEventListener('click', (e) => {
       if (!mobileNav.classList.contains('open')) return;
-      if (!mobileNav.contains(e.target) && !menuToggle.contains(e.target)) {
+      const clickedInsideNav = mobileNav.contains(e.target);
+      const clickedToggle = menuToggle.contains(e.target);
+      const clickedClose = closeBtn ? closeBtn.contains(e.target) : false;
+
+      if (!clickedInsideNav && !clickedToggle && !clickedClose) {
         mobileNav.classList.remove('open');
         syncBodyBackdrop();
       }
