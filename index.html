@@ -641,33 +641,28 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: 0; /* hilangkan jarak otomatis antar elemen */
+        gap: 0;
       }
-      /* Pecah pembungkus agar anak-anaknya bisa diurutkan bebas */
       .hero-left,
       .hero-right {
         display: contents;
       }
-      /* 1. Halo, Saya (rapat dengan nama) */
       .hero-left .eyebrow {
         order: 1;
         margin-top: 24px;
         margin-bottom: 0;
         line-height: 1.2;
       }
-      /* 2. Fernandes Putra */
       .hero-left .hero-name {
         order: 2;
         margin-top: 2px;
         margin-bottom: 18px;
         line-height: 1.05;
       }
-      /* 3. Foto Profil */
       .hero-center {
         order: 3;
         margin-bottom: 12px;
       }
-      /* 4. Tombol Sosial Media (langsung di bawah foto) */
       .hero-right .hero-socials {
         order: 4;
         justify-content: center;
@@ -675,20 +670,17 @@
         margin-bottom: 18px;
         padding-bottom: 0;
       }
-      /* 5. Deskripsi */
       .hero-left .hero-summary {
         order: 5;
         margin-left: auto;
         margin-right: auto;
         margin-bottom: 20px;
       }
-      /* 6. Tombol Lihat Karya & Download PDF */
       .hero-left .hero-ctas {
         order: 6;
         justify-content: center;
         margin-bottom: 32px;
       }
-      /* 7. Spesialisasi & Tag */
       .hero-right .eyebrow {
         order: 7;
         margin-bottom: 4px;
@@ -1292,6 +1284,11 @@
           `;
         });
     })();
+  </script>
+  <script>
+    if (window.location.pathname === '/index.html') {
+      window.history.replaceState({}, '', '/');
+    }
   </script>
 </body>
 </html>
